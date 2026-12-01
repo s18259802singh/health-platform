@@ -266,16 +266,14 @@ export default function ChatSupport() {
             {slow && (
               <div className="chat-pending">
                 <span className="chat-pending-dot" aria-hidden="true" />
-                Waking the server — the first message after a quiet spell takes a moment.
+                Connecting… this can take a moment.
               </div>
             )}
 
             {stale && !error && (
               <div className="chat-error" role="status">
-                Your message was saved, but this server is still running the
-                previous version of the chat, so the conversation cannot be
-                shown back to you yet. Deploy the backend update and it will
-                appear here.
+                Your message was sent to the team. The conversation cannot be
+                shown here right now — please check back later.
               </div>
             )}
 

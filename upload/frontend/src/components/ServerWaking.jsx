@@ -15,7 +15,7 @@ export default function ServerWaking() {
   return (
     <div className="waking" role="status" aria-live="polite">
       <span className="waking-spin" aria-hidden="true" />
-      Waking the server up — the first request after a quiet spell can take up to a minute.
+      Loading live data… this can take up to a minute.
     </div>
   );
 }

@@ -14,6 +14,7 @@
 // Writing and editing articles is an administrator task, in the console.
 
 import { useEffect, useMemo, useState } from 'react';
+import { authorName } from '../lib/people';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import PieceRow from '../components/PieceRow';
@@ -87,7 +88,7 @@ export default function Blogs() {
             photoKey={b._id}
             meta={(
               <>
-                <b>{b.author}</b>
+                <b>{authorName(b.author)}</b>
                 <i>{dateShort(b.createdAt)}</i>
                 {b.readMinutes ? <i>{b.readMinutes} min read</i> : null}
               </>

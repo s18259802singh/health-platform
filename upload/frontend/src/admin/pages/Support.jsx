@@ -89,7 +89,7 @@ export default function Support() {
       setFailed(err.response?.status === 404 ? 'missing-endpoint' : 'error');
       if (!quiet) {
         toast.error(err.response?.status === 404
-          ? 'The server has no support endpoint yet — deploy the backend update.'
+          ? 'Live chat is not available right now. Please try again later.'
           : err.response?.data?.message || 'Could not load the inbox.');
       }
     } finally {
@@ -175,8 +175,8 @@ export default function Support() {
 
         {loading ? <Spinner /> : failed === 'missing-endpoint' ? (
           <EmptyState
-            title="The server does not have this endpoint yet"
-            message="This page is part of the backend update. Upload the backend files and let Render finish deploying, then reload — nothing here is broken, the console is simply ahead of the server."
+            title="Live chat is not available right now"
+            message="Please try again later. Nothing here is broken."
           />
         ) : rows.length === 0 ? (
           <EmptyState
@@ -224,9 +224,8 @@ export default function Support() {
 
                     {legacy && (
                       <p className="adm-legacy-note">
-                        Saved before the live-chat update, so it cannot be replied to
-                        in a thread. Deploy the backend update, then re-seed from
-                        Settings &amp; data to clear these.
+                        This older message was saved before live chat was added,
+                        so it cannot be replied to in a thread.
                       </p>
                     )}
 

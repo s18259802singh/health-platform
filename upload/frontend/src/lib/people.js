@@ -37,3 +37,10 @@ export const excerpt = (text, max = 128) => {
   const cut = first.slice(0, max);
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:]$/, '')}…`;
 };
+
+// Articles written from the admin account used to show "Admin" as the byline.
+// Visitors should see the site's team name instead.
+export const authorName = (author) => {
+  const name = String(author || '').trim();
+  return !name || /^admin$/i.test(name) ? 'LifeLink Team' : name;
+};

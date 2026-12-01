@@ -15,6 +15,7 @@
 //     underneath, so finishing one is not a dead end.
 
 import { useEffect, useMemo, useState } from 'react';
+import { authorName } from '../lib/people';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import PageLoader from '../components/PageLoader';
@@ -74,9 +75,9 @@ export default function BlogPost() {
         {deck && <p className="article-deck">{deck}</p>}
 
         <div className="article-byline">
-          <span className="article-avatar" aria-hidden="true">{initials(blog.author)}</span>
+          <span className="article-avatar" aria-hidden="true">{initials(authorName(blog.author))}</span>
           <span>
-            <strong>{blog.author}</strong>
+            <strong>{authorName(blog.author)}</strong>
             <small>
               {dateLong(blog.createdAt)} · {minutes} min read
             </small>

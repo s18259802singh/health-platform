@@ -32,7 +32,7 @@ export default function BloodSupplyMonitor() {
         <h3>Live Blood Supply</h3>
       </div>
       <p className="supply-caption">
-        Willing donors registered per blood group, straight from the database. A pulsing bag means open requests outnumber donors right now — a real shortage. Select any group to see its donors.
+        Willing donors registered per blood group, live from registered donors. A pulsing bag means open requests outnumber donors right now — a real shortage. Select any group to see its donors.
       </p>
       <div className="supply-row">
         {supply.map((s) => {

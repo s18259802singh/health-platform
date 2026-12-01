@@ -57,7 +57,7 @@ export default function NearMe() {
         // /api/care route, i.e. this build of the frontend is newer than the
         // backend it is talking to. Saying so turns a mystery into a fix.
         setError(err.response?.status === 404
-          ? 'This page needs the latest backend. The server does not have the /api/care endpoint yet — deploy the backend update and reload.'
+          ? 'This feature isn\'t available right now. Please try again later.'
           : err.response?.data?.message || 'Could not search just now.');
       } finally {
         setLoading(false);

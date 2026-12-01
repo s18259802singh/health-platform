@@ -15,7 +15,7 @@ const DICT = {
     signedIn: 'Signed in', giveBlood: 'Give blood',
     heroLine: "Fifteen minutes of your day can save someone's life.",
     bookAppointment: 'Book an appointment', liveSupply: 'Live Blood Supply',
-    supplyCaption: 'Willing donors registered per blood group, live from the database. A pulsing bag means open requests outnumber donors - a shortage.',
+    supplyCaption: 'Willing donors registered per blood group, live from registered donors. A pulsing bag means open requests outnumber donors - a shortage.',
     ourImpact: 'Our Impact', quickLinks: 'Quick Links',
     registeredDonors: 'Registered Donors', livesSaved: 'Lives Saved', partnerHospitals: 'Partner Hospitals',
     findDonor: 'Find a donor', bookDoctor: 'Book a doctor', hospitalsBanks: 'Hospitals & blood banks',

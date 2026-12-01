@@ -60,8 +60,8 @@ export default function MyDonations() {
             </strong>
             <p>
               {error === 'missing'
-                ? 'Your donation history lives on the server, and this server is running an older build that does not have it yet. Nothing of yours has been lost.'
-                : 'The server did not respond. This is usually temporary — it is worth trying again in a moment.'}
+                ? 'Your donation history isn\'t available right now. Nothing of yours has been lost — please try again later.'
+                : 'We couldn\'t connect just now. This is usually temporary — please try again in a moment.'}
             </p>
             <div className="state-actions">
               <button type="button" className="btn-primary" onClick={load}>Try again</button>

@@ -88,7 +88,6 @@ export default function Login() {
         <p className="form-foot">
           New here? <Link to="/register" state={from ? { from } : undefined}>Create an account</Link>
         </p>
-        <p className="hint">Administrators sign in separately at <Link to="/admin/login">/admin</Link>.</p>
       </div>
 
       <aside className="auth-aside">
