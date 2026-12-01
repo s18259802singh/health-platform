@@ -111,18 +111,13 @@ const runSeed = async () => {
 
   // Hospitals.
   // hospitalData.js is a plain directory - name, address, phone, type - so two
-  // things are added here rather than making whoever maintains that list
-  // retype 110 rows:
+  // things are added here rather than retyped into 110 rows:
   //   1) city/district/state, looked up from the address via regionMap so the
-  //      availability search can group by a real district (deriving it from
-  //      the last comma-separated token used to produce a district called
-  //      "Gujarat" and filed towns as districts of themselves);
-  //   2) availableBloodUnits, built by stockModel. Without this every centre
-  //      reported 0 units and the public availability portal - the main
-  //      feature - read "Out of stock" on all 110 rows.
+  //      availability search can group by a real district;
+  //   2) availableBloodUnits, the sample stock built by stockModel.
   // The Gujarat rows carry their region only inside the address string, so it
   // is looked up; the national rows already state city, district and state,
-  // so those are trusted as given rather than re-derived from prose.
+  // so those are used as given.
   const allCentres = [...hospitalData, ...hospitalDataIndia];
   const withRegion = allCentres.map((h) => {
     const looked = resolveRegion(h.address);
@@ -192,12 +187,9 @@ const runSeed = async () => {
   // ---- Donation history (drives the leaderboard and certificates) ----
   // A realistic spread: a few long-standing donors with many donations, a
   // long tail with one or two. Dates within a donor are spaced at least 90
-  // days apart, matching the real interval between whole blood donations.
-  //
-  // The FIRST gap varies per person (firstGap below). It used to be a flat 20
-  // days for everyone, which meant every donor's most recent donation landed
-  // on the same timestamp and the leaderboard showed one identical "last
-  // donated" date down the whole table.
+  // days apart, matching the minimum interval between whole blood donations.
+  // The first gap varies per person (firstGap below), so donors do not all
+  // share the same "last donated" date.
   const buildHistory = (person, i, count) => {
     const docs = [];
     const firstGap = 6 + ((i * 37) % 168);   // 6 - 173 days since last donation

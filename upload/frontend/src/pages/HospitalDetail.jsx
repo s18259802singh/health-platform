@@ -1,15 +1,9 @@
-// ONE CENTRE'S OWN DASHBOARD
+// ONE CENTRE'S OWN PAGE
 //
-// The directory used to be a dead end. A row gave you a name, an address cut
-// to one line, a phone icon and eight stock figures crushed into a single
-// cell — and clicking it did nothing. Everything a person actually wants when
-// they have found the right centre (is my group on the shelf, how much, who
-// holds clinics here, how do I get there, who nearby still needs blood) had
-// nowhere to live.
-//
-// So every row now opens this. It is the centre's dashboard: its shelf in
-// full, its doctors, its position on the map, and the open requests in its
-// own district that it could answer.
+// Everything a person wants once they have found the right centre: is my
+// group on the shelf and how much, who holds clinics here, how do I get
+// there, and who nearby still needs blood. Every row in the directory opens
+// this page.
 
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -21,6 +15,7 @@ import ContactActions from '../components/ContactActions';
 import PageLoader from '../components/PageLoader';
 import { GROUPS } from '../lib/blood';
 import { COMPONENTS, componentOf, stockTable, unitsOf as unitsIn, byComponent } from '../lib/components';
+import usePageMeta from '../lib/usePageMeta';
 
 // Low is not a fixed number of bags — it depends what you are looking at. Ten
 // units of a common group is thin; ten of AB- is a good day. Keeping one
@@ -43,6 +38,7 @@ export default function HospitalDetail() {
   // '' is every component added together, which is what the shelf summary
   // showed before components existed.
   const [comp, setComp] = useState('');
+  usePageMeta(data?.hospital?.name || 'Hospitals and blood banks', data?.hospital ? `Blood stock, contact details and directions for ${data.hospital.name}.` : '');
 
   // WHY THIS LOADS TWO DIFFERENT WAYS
   //

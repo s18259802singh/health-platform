@@ -4,21 +4,17 @@
 // a list to find one entry. This is a combobox: type to narrow, arrows to
 // move, Enter to pick, Escape to abandon.
 //
-// Written to be a drop-in for the selects it replaces — same `value` and
-// `onChange(event-like)` shape — so a page swaps one tag and nothing else.
+// It is a drop-in for a <select> — same `value` and `onChange(event-like)`
+// shape — so a page swaps one tag and nothing else.
 //
 // Accessibility: the listbox is wired with aria-activedescendant rather than
 // moving focus, which keeps the typed query in the input where screen readers
 // expect it.
 //
-// ONE THING TO KNOW BEFORE EDITING THIS FILE
+// NOTE BEFORE EDITING
 // Every page wraps this control in a <label>. A click anywhere inside a
 // <label> is forwarded by the browser to that label's control - here, the
-// trigger button. So a click on an option used to fire twice: once to choose
-// and close, and once more on the trigger, which re-opened the panel. The
-// value changed but the list never shut, which read as "the dropdown does not
-// close and the selection does not work".
-//
+// trigger button - which would re-open the panel straight after a choice.
 // Every click inside the panel therefore stops propagating. Do not remove
 // those stopPropagation calls without wrapping the control differently.
 

@@ -25,11 +25,8 @@ const getHospitals = async (req, res) => {
 
 // GET /api/hospitals/:id
 //
-// ONE CENTRE, AND EVERYTHING ABOUT IT. The directory row used to be a dead
-// end: you could read a name, a phone number and eight stock figures squeezed
-// into one cell, and that was the whole of it. This backs a page per centre -
-// its stock in full, the doctors who hold clinics there, and the open blood
-// requests nearby that it could answer.
+// One centre and everything about it: its stock in full, the doctors who hold
+// clinics there, and the open blood requests nearby that it could answer.
 //
 // Public, like /api/availability, because the centre's name, address and
 // recorded stock are public information and somebody looking for blood at

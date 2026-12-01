@@ -1,19 +1,16 @@
 // ROUTE PREFETCHING
 //
-// POINT 5: "some pages take some time to load."
+// The site is split per route, which keeps the first screen quick - but it
+// also means every link needs a JavaScript chunk before anything can be
+// drawn. On a phone on mobile data that is a noticeable pause.
 //
-// The site is split per route, which is why the first screen is quick — but
-// it also means every link is a fresh network request for a JavaScript chunk
-// before anything at all can be drawn. On a phone on mobile data that is the
-// pause people noticed.
-//
-// Two things fix it without making the first load any heavier:
+// Two things hide it without making the first load any heavier:
 //
 //   1. On hover or touch-start over a link, fetch that route's chunk. By the
 //      time the click lands, it is usually already in the browser's cache.
 //      Hover-to-click is 150–300ms; a chunk here is a few kilobytes.
 //   2. Once the browser is idle, quietly pull in the handful of pages people
-//      go to next anyway.
+//      usually visit next.
 //
 // These are the same import specifiers App.jsx uses, so the bundler resolves
 // them to the same chunks — prefetching warms them, it does not duplicate

@@ -1,5 +1,5 @@
 // Console settings: who is signed in, where the API points, and the
-// maintenance tools that used to sit on the public user dashboard.
+// maintenance tools (such as reloading the sample data).
 
 import { useState } from 'react';
 import adminApi from '../../api/adminApi';

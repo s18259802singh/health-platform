@@ -1,8 +1,6 @@
 // DONOR MAP — the dashboard's way into the donor register.
 //
-// Replaces the old "Jump to" shortcut grid. Those shortcuts duplicated the
-// navigation bar directly above them; this answers a question the nav cannot:
-// WHERE are the donors. Each marker is a real city in the register, sized by
+// It answers a question the navigation cannot: where are the donors. Each marker is a real city in the register, sized by
 // how many donors are registered there, and clicking one opens the donor
 // search already filtered to that place.
 //

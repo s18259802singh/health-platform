@@ -10,6 +10,7 @@ import BloodSupplyMonitor from '../components/BloodSupplyMonitor';
 import DonorMap from '../components/DonorMap';
 import { CAN_DONATE_TO, nextEligibleDate, daysUntil } from '../lib/blood';
 import BloodGroup from '../components/BloodGroup';
+import usePageMeta from '../lib/usePageMeta';
 
 // Mirrors the tiers the API awards, so the ladder below always matches the
 // badge the server sent.
@@ -36,6 +37,7 @@ function Ring({ value, max, caption }) {
 }
 
 export default function Dashboard() {
+  usePageMeta('Dashboard', '', { noindex: true });
   const { user } = useAuth();
   const { openTour } = useTour();
   const [summary, setSummary] = useState(null);
@@ -62,8 +64,9 @@ export default function Dashboard() {
   const upcoming = myCamps.filter((c) => c.status === 'upcoming');
   const nextTarget = summary?.nextTier ? summary.count + summary.nextTier.needed : summary?.count || 0;
 
-  // When this member can next give. 90 days is the standard interval between
-  // whole blood donations; somebody who has never donated is eligible now.
+  // When this member can next give. The countdown uses 90 days, the minimum
+  // gap for men (women wait 120 days, which the text on the tile explains);
+  // somebody who has never donated is eligible now.
   const eligibleOn = nextEligibleDate(summary?.lastDonation);
   const waitDays = eligibleOn ? daysUntil(new Date(eligibleOn)) : 0;
   const eligibleNow = waitDays <= 0;
@@ -181,13 +184,12 @@ export default function Dashboard() {
               <strong className="ready-headline">You can give today</strong>
               <p className="tile-sub">
                 {summary?.lastDonation
-                  ? 'More than 90 days have passed since your last donation, so you are clear to give again.'
+                  ? 'More than 90 days have passed since your last donation. Men can give again now; women should wait 120 days.'
                   : 'Nothing on your record yet — your first donation can be at any camp.'}
               </p>
 
-              {/* This half of the card used to be empty space. It carries the
-                  same three facts the waiting state does, so the tile says
-                  something whichever side of the 90 days you are on. */}
+              {/* Same three facts as the waiting state, so the tile reads the
+                  same whichever side of the interval the member is on. */}
               <div className="ready-meta">
                 <div>
                   <span>Your group</span>
@@ -226,7 +228,7 @@ export default function Dashboard() {
               <p className="tile-sub">
                 Eligible again on{' '}
                 {new Date(eligibleOn).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.
-                The interval between whole blood donations is 90 days.
+                The gap between whole blood donations is 90 days for men and 120 days for women.
               </p>
               <div className="ready-meta">
                 <div>
@@ -314,7 +316,7 @@ export default function Dashboard() {
           <ul className="fact-list">
             <li><strong>18–65</strong> years old, and at least <strong>45 kg</strong></li>
             <li>Haemoglobin of <strong>12.5 g/dL</strong> or above</li>
-            <li><strong>90 days</strong> between whole blood donations</li>
+            <li><strong>90 days</strong> (men) or <strong>120 days</strong> (women) between whole blood donations</li>
             <li>Takes about <strong>15 minutes</strong>, plus a short rest</li>
           </ul>
           <div className="tile-foot">

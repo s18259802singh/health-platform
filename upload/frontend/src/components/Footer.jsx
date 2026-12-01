@@ -15,7 +15,7 @@ export default function Footer() {
           <ul className="footer-assurances">
             <li>Free for donors and recipients</li>
             <li>Contact details shown only to signed-in members</li>
-            <li>Stock figures sourced from the listed centres</li>
+            <li>Demo project — stock figures are sample data</li>
           </ul>
         </div>
 
@@ -40,6 +40,11 @@ export default function Footer() {
             <Link to="/stories">Donor stories</Link>
             <Link to="/blogs">Health blog</Link>
             <Link to="/appointments">Book a doctor</Link>
+          </div>
+          <div>
+            <h4>LifeLink</h4>
+            <Link to="/about">About</Link>
+            <Link to="/privacy">Privacy policy</Link>
           </div>
         </nav>
       </div>

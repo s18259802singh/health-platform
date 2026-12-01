@@ -11,6 +11,7 @@ import { Reveal, Counter } from '../components/Motion';
 import SearchSelect from '../components/SearchSelect';
 import Photo from '../components/Photo';
 import { PHOTOS } from '../lib/photos';
+import usePageMeta from '../lib/usePageMeta';
 
 const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
@@ -21,15 +22,16 @@ const STEPS = [
 ];
 
 const FAQ = [
-  { q: 'Who can donate blood?', a: 'Generally anyone aged 18 to 65, weighing at least 45 kg, with haemoglobin of 12.5 g/dL or more, and more than 90 days since their last whole blood donation. The doctor at the centre confirms eligibility on the day.' },
+  { q: 'Who can donate blood?', a: 'Generally anyone aged 18 to 65, weighing at least 45 kg, with haemoglobin of 12.5 g/dL or more, and at least 90 days (men) or 120 days (women) since their last whole blood donation. The doctor at the centre confirms eligibility on the day.' },
   { q: 'Does it cost anything?', a: 'No. LifeLink is free for donors and recipients. Blood centres may charge processing fees set by their own authority — that is between you and the centre.' },
   { q: 'Who can see my phone number?', a: 'Only signed-in members searching the donor register, and only if you chose to join it. The availability search and the leaderboard never expose contact details.' },
-  { q: 'How current is the blood stock data?', a: 'Stock figures are whatever each centre last recorded. They can change within minutes, so always telephone before travelling.' },
+  { q: 'How current is the blood stock data?', a: 'LifeLink is a demo project, so the stock figures shown here are sample data. Real stock changes within minutes — always telephone the blood centre before travelling.' },
   { q: 'What is the emergency QR?', a: 'A code generated when you register. Anyone who scans it sees your blood group, allergies and emergency contact — nothing else, and no account is required.' },
-  { q: 'How do I get on the leaderboard?', a: 'Donations are recorded by a blood centre after you give. Once recorded they count towards your tier and generate your certificate.' },
+  { q: 'How do I get on the leaderboard?', a: 'After you give, your donation is recorded on your account. Each recorded donation counts towards your tier and generates your certificate.' },
 ];
 
 export default function Home() {
+  usePageMeta('', '');
   const { user } = useAuth();
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
@@ -170,12 +172,12 @@ export default function Home() {
             <p>Shown only to signed-in members searching the register, and only if you opt in.</p>
           </div>
           <div>
-            <strong>Stock from the centres</strong>
-            <p>Availability figures are those recorded by each listed blood bank.</p>
+            <strong>Always confirm stock</strong>
+            <p>Figures here are sample data. Call the blood bank before you travel.</p>
           </div>
           <div>
-            <strong>Donations are verified</strong>
-            <p>Leaderboard entries come from records confirmed by a blood centre.</p>
+            <strong>Recorded donations</strong>
+            <p>The leaderboard counts donations recorded on members' accounts.</p>
           </div>
         </Reveal>
       </div>

@@ -9,6 +9,7 @@ import StatusTag from '../components/StatusTag';
 import Field from '../components/Field';
 import useForm from '../lib/useForm';
 import { rules } from '../lib/validate';
+import usePageMeta from '../lib/usePageMeta';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -22,6 +23,7 @@ const schema = {
 };
 
 export default function Appointments() {
+  usePageMeta('Book a doctor', '', { noindex: true });
   const [hospitals, setHospitals] = useState([]);
   const [doctors, setDoctors] = useState([]);
   const [myAppointments, setMyAppointments] = useState([]);
@@ -127,10 +129,8 @@ export default function Appointments() {
         </p>
       )}
 
-      {/* POINT 8: the form used to sit alone in the middle of the page with
-          empty margins either side. It now leads the left column, and the
-          column beside it answers what the form cannot: when your next one
-          is, and what happens after you press the button. */}
+      {/* The form leads the left column; the column beside it shows the
+          next appointment and what happens after booking. */}
       <div className="book-layout">
       <div className="form-card" ref={form.formRef}>
         <form onSubmit={form.submit} noValidate>

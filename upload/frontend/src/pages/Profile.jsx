@@ -14,6 +14,7 @@ import Field from '../components/Field';
 import PageLoader from '../components/PageLoader';
 import useForm from '../lib/useForm';
 import { rules, BLOOD_GROUPS } from '../lib/validate';
+import usePageMeta from '../lib/usePageMeta';
 
 const schema = {
   name: rules.name,
@@ -30,6 +31,7 @@ const schema = {
 };
 
 export default function Profile() {
+  usePageMeta('My profile', '', { noindex: true });
   const { updateUser } = useAuth();
   const [profile, setProfile] = useState(null);
   const [loadError, setLoadError] = useState('');
@@ -151,10 +153,8 @@ export default function Profile() {
         </form>
       </div>
 
-      {/* POINT 12: this column used to be a short centred box beside a tall
-          form, so the two sides ended at wildly different heights. It now
-          stretches to match, and the space is filled with what the QR
-          actually carries rather than padding. */}
+      {/* This column stretches to the height of the form beside it and shows
+          exactly what the QR code carries. */}
       <aside className="qr-box">
         <h3>Your emergency QR code</h3>
         <p>

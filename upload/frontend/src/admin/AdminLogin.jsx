@@ -6,8 +6,10 @@ import './admin.css';
 import { useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAdminAuth } from './AdminAuthContext';
+import usePageMeta from '../lib/usePageMeta';
 
 export default function AdminLogin() {
+  usePageMeta('Admin sign in', '', { noindex: true });
   const { admin, login } = useAdminAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();

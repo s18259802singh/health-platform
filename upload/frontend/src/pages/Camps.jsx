@@ -9,6 +9,7 @@ import Photo from '../components/Photo';
 import Figure from '../components/Figure';
 import CampApplication from '../components/CampApplication';
 import { photoFor } from '../lib/photos';
+import usePageMeta from '../lib/usePageMeta';
 
 const dayLabel = (iso) => {
   const d = new Date(`${iso}T00:00:00`);
@@ -21,6 +22,7 @@ const dayLabel = (iso) => {
 };
 
 export default function Camps() {
+  usePageMeta('Blood donation camps', 'Find blood donation camps near you and register for a slot, or apply to run a camp at your workplace or college.');
   const [camps, setCamps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [city, setCity] = useState('');
@@ -59,8 +61,8 @@ export default function Camps() {
             ahead guarantees your slot and cuts the queue.
           </p>
         </div>
-        {/* The page used to be read-only: camps could only be created in the
-            console, so an organisation that wanted to run one had no way in. */}
+        {/* Organisations can apply to run a camp from here; an administrator
+            approves it before it is listed. */}
         <button type="button" className="btn-primary" onClick={() => setApplying(true)}>
           Apply to run a camp
         </button>
@@ -68,7 +70,7 @@ export default function Camps() {
 
       <CampApplication open={applying} onClose={() => setApplying(false)} />
 
-      {/* POINT 6: these four read "0" until the camps arrived. */}
+      {/* Counts show a loading placeholder, never "0", until the camps arrive. */}
       <div className="stat-strip">
         <div className="stat-chip accent">
           <strong><Figure value={filtered.length} ready={!loading} /></strong><span>camps listed</span>
@@ -102,9 +104,8 @@ export default function Camps() {
         />
       </div>
 
-      {/* POINT 5: the page used to show one line of text where the camps
-          were going to be, so it looked broken rather than busy. Cards of
-          the right shape, greyed, read as "nearly there". */}
+      {/* While loading: greyed cards of the right shape, so the page reads
+          as "nearly there" rather than broken. */}
       {loading && (
         <div className="camp-list" aria-hidden="true">
           {[0, 1, 2].map((i) => (

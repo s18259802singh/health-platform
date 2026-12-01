@@ -169,10 +169,9 @@ export default function DataTable({
 
   const activeCount = Object.values(picked).filter((v) => v !== '' && v != null).length;
 
-  // Two states, not three. The old cycle ran descending -> unsorted ->
-  // ascending, so the first click on the column a table already sorted by
-  // appeared to do nothing: it dropped to no sort, which on most tables
-  // looks identical to the order you were already looking at.
+  // Two states, not three: ascending and descending. A third "unsorted"
+  // state would make a click on the already-sorted column appear to do
+  // nothing.
   const toggleSort = (col) => {
     if (col.sortable === false) return;
     setSort((s) => (s?.key === col.key

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
+import usePageMeta from '../lib/usePageMeta';
 
 export default function CampDetail() {
   const { id } = useParams();
@@ -13,6 +14,7 @@ export default function CampDetail() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  usePageMeta(camp?.title || 'Blood donation camps', camp ? `${camp.title} — blood donation camp in ${camp.city}. Register for a slot on LifeLink.` : '');
 
   const load = () => {
     api.get(`/camps/${id}`)

@@ -49,6 +49,8 @@ const GuideDetail = lazy(() => import('./pages/GuideDetail'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard'));
 const MyDonations = lazy(() => import('./pages/MyDonations'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const About = lazy(() => import('./pages/About'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 
 import { AdminAuthProvider } from './admin/AdminAuthContext';
 import { ToastProvider } from './admin/components/Toast';
@@ -70,13 +72,10 @@ const AdminSettings = lazy(() => import('./admin/pages/Settings'));
 const AdminSupport = lazy(() => import('./admin/pages/Support'));
 
 
-// Shown for the moment a route's code is in flight. Deliberately quiet: a
-// spinner that flashes for 80ms is worse than a blank space.
-// A whole-page loader rather than a thin bar at the top. A route change
-// swaps the entire body, so half a rendered page with an empty middle is
-// what the thin bar produced, and it read as a stall rather than a load.
-// POINT 5. Once the first screen has settled, quietly pull in the pages
-// people go to next, so those navigations have nothing to download.
+// Shown while a route's code is loading. A whole-page loader rather than a
+// thin bar at the top, because a route change swaps the entire body.
+// Once the first screen has settled, the pages people usually visit next are
+// prefetched in the background, so those navigations have nothing to download.
 function useIdlePrefetch() {
   useEffect(() => { prefetchCommon(); }, []);
 }
@@ -93,9 +92,8 @@ export default function App() {
       {/* Only in the standalone preview build; nothing in production. */}
       <DemoBar />
 
-      {/* Every page below is loaded on demand. The landing page used to ship
-          the whole site — all 22 public pages plus the entire admin console —
-          in one bundle before it could render a single pixel. */}
+      {/* Every page below is loaded on demand, so the landing page does not
+          have to download the whole site before it can render. */}
       <Suspense fallback={<RouteFallback />}>
       <Routes>
         {/* ----------------------- ADMIN CONSOLE ----------------------- */}
@@ -113,7 +111,7 @@ export default function App() {
                     <Route path="appointments" element={<AdminAppointments />} />
                     <Route path="camps" element={<AdminCamps />} />
                     <Route path="donations" element={<AdminDonations />} />
-          <Route path="support" element={<AdminSupport />} />
+                    <Route path="support" element={<AdminSupport />} />
                     <Route path="hospitals" element={<AdminHospitals />} />
                     <Route path="doctors" element={<AdminDoctors />} />
                     <Route path="stories" element={<AdminStories />} />
@@ -142,7 +140,7 @@ export default function App() {
                     <Route path="register" element={<Register />} />
                     <Route path="emergency/:userId" element={<EmergencyPage />} />
                     <Route path="availability" element={<Availability />} />
-          <Route path="near-me" element={<NearMe />} />
+                    <Route path="near-me" element={<NearMe />} />
                     <Route path="camps" element={<Camps />} />
                     <Route path="camps/:id" element={<CampDetail />} />
                     <Route path="stories" element={<Stories />} />
@@ -156,6 +154,8 @@ export default function App() {
                         name, address and reported stock are public records,
                         and the doctor list inside only loads for a member. */}
                     <Route path="hospitals/:id" element={<HospitalDetail />} />
+                    <Route path="about" element={<About />} />
+                    <Route path="privacy" element={<Privacy />} />
 
                     {/* members only */}
                     <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />

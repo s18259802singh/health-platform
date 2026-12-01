@@ -1,6 +1,6 @@
 // Member-facing directory of hospitals and blood banks.
-// Adding, editing and deleting locations is an administrator job and now lives
-// entirely in the admin console at /admin/hospitals.
+// Adding, editing and deleting locations is done in the admin console at
+// /admin/hospitals.
 
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -11,6 +11,7 @@ import DataTable from '../components/DataTable';
 import StatusTag from '../components/StatusTag';
 import ContactActions from '../components/ContactActions';
 import { COMPONENTS, componentOptions, componentOf, unitsOf as unitsIn } from '../lib/components';
+import usePageMeta from '../lib/usePageMeta';
 
 const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
@@ -20,6 +21,7 @@ const unitsOf = (h, group, component = '') =>
   unitsIn(h.availableBloodUnits || [], { bloodGroup: group, component });
 
 export default function Hospitals() {
+  usePageMeta('Hospitals and blood banks', '', { noindex: true });
   const navigate = useNavigate();
   const [hospitals, setHospitals] = useState([]);
   const [search, setSearch] = useState('');
@@ -55,7 +57,7 @@ export default function Hospitals() {
 
   return (
     <div className="page">
-      <h1 className="page-title page-h1">Hospitals &amp; Blood Banks</h1>
+      <h1 className="page-title page-h1">Hospitals &amp; blood banks</h1>
       <p className="app-subtext">
         {group || component
           ? (
@@ -185,8 +187,8 @@ export default function Hospitals() {
               .filter(Boolean).join(' ').replace(/^units$/, 'Units held'),
             defaultDir: 'desc',
             align: 'right',
-            // POINT 7: eight groups and a total in 200px was a jumble. The
-            // breakdown now lays out as pairs with room around them.
+            // The per-group breakdown is laid out as pairs with room
+            // around them, under the total.
             width: group ? '170px' : '290px',
             sortValue: (h) => unitsOf(h, group, component),
             render: (h) => {

@@ -354,7 +354,7 @@ export default function Donations() {
           </Field>
 
           <Field label="Units" htmlFor="units" required error={form.errorFor('units')}
-                 hint="One unit is about 450 ml.">
+                 hint="One unit is 350–450 ml, depending on the donor's weight.">
             <input id="units" type="number" min="1" max="4" step="1" inputMode="numeric"
                    {...form.field('units')} />
           </Field>

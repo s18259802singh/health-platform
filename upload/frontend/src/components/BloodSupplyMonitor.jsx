@@ -22,17 +22,17 @@ export default function BloodSupplyMonitor() {
   }, []);
 
   if (error) return null;
-  if (!supply) return <p className="hint">Loading live blood supply...</p>;
+  if (!supply) return <p className="hint">Loading live blood supply…</p>;
 
   const maxDonors = Math.max(1, ...supply.map((s) => s.donors));
 
   return (
     <>
       <div className="section-header">
-        <h3>Live Blood Supply</h3>
+        <h3>Live blood supply</h3>
       </div>
       <p className="supply-caption">
-        Willing donors registered per blood group, live from registered donors. A pulsing bag means open requests outnumber donors right now — a real shortage. Select any group to see its donors.
+        Willing donors per blood group, updated live. A pulsing bag means open requests outnumber donors right now — a real shortage. Select any group to see its donors.
       </p>
       <div className="supply-row">
         {supply.map((s) => {

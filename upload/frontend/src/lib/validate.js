@@ -1,16 +1,13 @@
 // FORM VALIDATION
 //
 // One set of rules and one hook, used by every form on the site and in the
-// console. Before this, each form checked whatever it felt like: some relied
-// on the browser's `required`, some checked nothing and let the server say
-// no, and the messages they produced were all worded differently.
+// console, so checks and messages are consistent everywhere.
 //
-// Three things this deliberately does:
+// Three deliberate choices:
 //
-//  1. It does not shout at somebody who is still typing. A field is only
-//     marked wrong after it has been left (blurred), or after the form has
-//     been submitted once. Validating on every keystroke means the form is
-//     red before the first field is even finished.
+//  1. It does not flag a field while somebody is still typing. A field is
+//     only marked wrong after it has been left (blurred), or after the form
+//     has been submitted once.
 //
 //  2. The messages say what to do, not what went wrong. "Enter a 10-digit
 //     mobile number" beats "Invalid phone".

@@ -1,17 +1,9 @@
 // LIVE CHAT SUPPORT — visitor side.
 //
-// WHAT CHANGED AND WHY
-// The first version of this answered by itself: it matched the question
-// against a list of canned topics, replied instantly, and only passed on
-// what it failed to match. That was wrong. It meant most questions never
-// reached a person — the widget answered them and the inbox stayed empty —
-// and the visitor was talking to a script while believing they had asked
-// the team. Nobody wants a bot standing between them and an answer.
-//
-// So there is no automated answering here at all. Every message a visitor
-// types goes straight to the server, lands in the admin console, and the
+// There is no automated answering. Every message a visitor types goes
+// straight to the server, lands in the admin console, and the
 // administrator's reply comes back into this same window. The quick buttons
-// fill in the box for you to send, nothing more.
+// fill in the box for the visitor to send, nothing more.
 //
 // HOW THE REPLY GETS BACK
 // The window polls its own conversation — 12 seconds while it is open, 45
@@ -23,8 +15,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../api/axios';
 import { useTour } from '../context/TourContext';
 
-const PHONE = '1910';                       // India's national blood helpline
-const EMAIL = 'support@lifelink.example';
+const PHONE = '112';                        // India's national emergency number
 const KEY_STORE = 'lifelink.support.thread';
 const POLL_OPEN_MS = 12000;
 const POLL_SHUT_MS = 45000;
@@ -174,8 +165,8 @@ export default function ChatSupport() {
       setMsgs((m) => m.filter((x) => x !== mine));
       setDraft(body);
       setError(err.response?.status === 404
-        ? `The chat service is not reachable from this server yet. Please call ${PHONE} or email ${EMAIL}.`
-        : `That did not send. Check your connection, or call ${PHONE}.`);
+        ? 'The chat is not available right now. Please try again later.'
+        : `That did not send. Check your connection and try again. In an emergency, call ${PHONE}.`);
     } finally {
       clearTimeout(slowTimer);
       setSlow(false);
@@ -239,8 +230,8 @@ export default function ChatSupport() {
                   close the window and come back to them.
                 </p>
                 <p className="chat-intro-urgent">
-                  If a patient needs blood now, call <a href={`tel:${PHONE}`}>{PHONE}</a> —
-                  do not wait on a chat reply.
+                  In an emergency, call <a href={`tel:${PHONE}`}>{PHONE}</a> or the
+                  nearest blood bank — do not wait on a chat reply.
                 </p>
               </div>
             )}

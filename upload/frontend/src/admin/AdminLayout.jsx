@@ -12,6 +12,7 @@ import {
   IconDrop, IconCalendar, IconSettings, IconMessage, IconLogout, IconMenu, IconClose, IconExternal,
   IconBook, IconQuote, IconAward,
 } from './components/Icons';
+import usePageMeta from '../lib/usePageMeta';
 
 const NAV = [
   { section: 'Overview', items: [
@@ -42,6 +43,7 @@ const NAV = [
 ];
 
 export default function AdminLayout() {
+  usePageMeta('Admin console', '', { noindex: true });
   const { admin, logout } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();

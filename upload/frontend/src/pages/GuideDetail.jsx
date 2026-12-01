@@ -1,13 +1,9 @@
 // ONE GUIDE.
 //
-// It was the title, a meta line and every paragraph of the body rendered
-// identically at the full width of the page — the same flat wall the blog
-// article page used to be.
-//
-// It is now built from the same pieces the blog uses, so a guide and an
-// article read the same way: the section headings down the left with the one
-// you are reading marked, and the prose set at a readable measure with real
-// headings, lists and highlighted points.
+// Built from the same pieces as a blog article, so the two read the same
+// way: the section headings down the side with the current one marked, and
+// the text set at a readable width with headings, lists and highlighted
+// points.
 
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -15,6 +11,7 @@ import api from '../api/axios';
 import PageLoader from '../components/PageLoader';
 import { ArticleBody, ArticleIndex } from '../components/ArticleBody';
 import { parseArticle, outlineOf } from '../lib/richtext';
+import usePageMeta from '../lib/usePageMeta';
 
 const CATEGORY = {
   education: 'Donor education',
@@ -28,6 +25,7 @@ export default function GuideDetail() {
   const { id } = useParams();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  usePageMeta(data?.guide?.title || 'Blood donation guides', data?.guide?.summary || '');
 
   useEffect(() => {
     setData(null);

@@ -3,8 +3,10 @@ import { useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import Field from '../components/Field';
 import { rules } from '../lib/validate';
+import usePageMeta from '../lib/usePageMeta';
 
 export default function Login() {
+  usePageMeta('Sign in', 'Sign in to LifeLink to search donors, answer blood requests and manage your emergency QR profile.');
   const location = useLocation();
   const from = location.state?.from;
   const { user, login } = useAuth();
@@ -36,7 +38,7 @@ export default function Login() {
       // Back to whatever they were trying to reach, if anything.
       navigate(from || '/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      setError(err.response?.data?.message || 'Sign-in failed. Please try again.');
     } finally {
       setBusy(false);
     }

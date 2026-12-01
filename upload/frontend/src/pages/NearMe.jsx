@@ -9,12 +9,14 @@ import api from '../api/axios';
 import BloodGroup from '../components/BloodGroup';
 import SearchSelect from '../components/SearchSelect';
 import Pagination, { usePagination } from '../components/Pagination';
+import usePageMeta from '../lib/usePageMeta';
 
 const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 const TYPE_LABEL = { blood_bank: 'Blood bank', hospital: 'Hospital' };
 
 export default function NearMe() {
+  usePageMeta('Find care near me', 'Find the nearest blood banks and hospitals, what they have in stock, and the doctors who can help. No account needed.');
   const [params] = useSearchParams();
   const [options, setOptions] = useState({ cities: [], conditions: [] });
   const [form, setForm] = useState({

@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 // Hovering a link fetches that page's code, so the click has nothing to wait
-// for. See lib/prefetch.js (point 5).
+// for. See lib/prefetch.js.
 import { prefetchProps } from '../lib/prefetch';
 import Logo from './Logo';
 import { useAuth } from '../context/AuthContext';

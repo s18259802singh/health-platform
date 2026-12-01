@@ -1,17 +1,8 @@
 // ARTICLE MARKUP
 //
-// POINT 11: "the blog page is good but the content is very simple also use
-// images or keep format of the content good."
-//
-// The article page used to split the stored text on blank lines and render
-// every piece as a <p>. Whatever the writer did, the reader got eight
-// identical grey paragraphs — no sections to scan, no list where the text was
-// obviously a list, nothing to look at.
-//
-// Articles are stored as plain text in Mongo and edited in a plain textarea
-// in the console, so the answer is not a rich-text editor: it is a small,
-// forgiving markup that an admin can type without thinking about it. Five
-// characters' worth:
+// Articles are stored as plain text in MongoDB and edited in a plain textarea
+// in the admin console. Instead of a rich-text editor, they use a small,
+// forgiving markup that an admin can type without thinking about it:
 //
 //   ## Heading            a section
 //   ### Heading           a sub-section
@@ -22,8 +13,8 @@
 //   [photo: donating]     an inline photograph (a key from lib/photos.js)
 //   **bold**              emphasis inside any of the above
 //
-// Anything that matches none of these is a paragraph, exactly as before — so
-// every article written before this existed still renders correctly.
+// Anything that matches none of these is an ordinary paragraph, so plain
+// text without any markup still renders correctly.
 
 import { PHOTOS } from './photos';
 

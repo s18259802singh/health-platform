@@ -1,11 +1,9 @@
 // One chip for every blood group shown anywhere on the site.
 //
-// WHY A COMPONENT: the group colouring (A one hue, B another, AB the two
-// blended, O its own) used to live only in the Live Blood Supply bags. It is
-// now the site's shared visual language for blood groups, and a shared
-// language has to come from one place or it drifts — the donor table, the
-// requests board, the availability breakdown, the leaderboard and the admin
-// console would each have grown their own version.
+// The group colouring (A one hue, B another, AB the two blended, O its own)
+// is the site's shared visual language for blood groups. Keeping it in one
+// component means the donor table, the requests board, the availability
+// breakdown, the leaderboard and the admin console all stay consistent.
 
 import { groupParts } from '../lib/blood';
 

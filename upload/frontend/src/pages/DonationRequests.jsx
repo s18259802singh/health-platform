@@ -23,6 +23,7 @@ import PageLoader from '../components/PageLoader';
 import Modal from '../components/Modal';
 import useForm from '../lib/useForm';
 import { rules, BLOOD_GROUPS } from '../lib/validate';
+import usePageMeta from '../lib/usePageMeta';
 
 const URGENCY = [
   { value: 'routine', label: 'Planned — within a week' },
@@ -52,6 +53,7 @@ const schema = {
 };
 
 export default function DonationRequests() {
+  usePageMeta('Blood requests', '', { noindex: true });
   const { user } = useAuth();
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -304,7 +306,7 @@ export default function DonationRequests() {
 
             <Field label="Units needed" htmlFor="unitsNeeded" required
                    error={form.errorFor('unitsNeeded')}
-                   hint="One unit is about 450 ml. Most transfusions need one or two.">
+                   hint="One unit is 350–450 ml. Most transfusions need one or two.">
               <input id="unitsNeeded" type="number" min="1" max="20" step="1"
                      inputMode="numeric" {...form.field('unitsNeeded')} />
             </Field>

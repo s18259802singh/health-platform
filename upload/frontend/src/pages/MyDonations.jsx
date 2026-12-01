@@ -9,8 +9,10 @@ import Certificate from '../components/Certificate';
 import BloodGroup from '../components/BloodGroup';
 import DataTable from '../components/DataTable';
 import StatusTag from '../components/StatusTag';
+import usePageMeta from '../lib/usePageMeta';
 
 export default function MyDonations() {
+  usePageMeta('My donations', '', { noindex: true });
   const [data, setData] = useState(null);
   const [certificate, setCertificate] = useState(null);
   const [error, setError] = useState('');
@@ -35,7 +37,7 @@ export default function MyDonations() {
       setCertificate(cert);
     } catch (err) {
       setError(err.response?.status === 409
-        ? 'That certificate has not been issued yet. A blood centre issues it after confirming the donation.'
+        ? 'That certificate has not been issued yet. It is issued once your donation has been confirmed.'
         : 'Could not open that certificate.');
     }
   };
@@ -115,7 +117,7 @@ export default function MyDonations() {
             <span className="state-icon soft" aria-hidden="true">+</span>
             <strong>No donations recorded yet</strong>
             <p>
-              A blood centre records your donation after you give, and it appears here
+              Your donation is recorded after you give, and it appears here
               within a day or two with a downloadable certificate. Your tier and your
               place on the leaderboard both come from these records.
             </p>

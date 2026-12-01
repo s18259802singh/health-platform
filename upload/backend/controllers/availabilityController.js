@@ -9,10 +9,8 @@ const {
   COMPONENTS, normaliseComponent, unitsOf, byComponent,
 } = require('../utils/components');
 
-// WHAT CHANGED: the component selector used to be decoration. This endpoint
-// accepted no component at all, the browser threw the value away before
-// sending it, and the dropdown sat on the page doing nothing. Stock is now
-// held per component (see models/Hospital.js) and the filter is real.
+// Stock is held per blood component (see models/Hospital.js), so the
+// component selector on the Availability page filters real figures.
 
 // GET /api/availability/regions
 // Powers the cascading state -> district selectors without a second round trip.

@@ -20,7 +20,7 @@ export default function CompatibilityChecker({ onFilterDonors }) {
   return (
     <div className="compat-card">
       <div className="compat-head">
-        <h3>Compatibility Checker <span className="compat-new">New</span></h3>
+        <h3>Compatibility checker</h3>
         <p>Tap your blood group to see who you can safely give to and receive from.</p>
       </div>
 
@@ -33,11 +33,8 @@ export default function CompatibilityChecker({ onFilterDonors }) {
             onClick={() => {
               const next = g === selected ? null : g;
               setSelected(next);
-              // Tapping a group here now filters the list below straight away.
-              // It used to only draw the two pill rows, with a separate button
-              // underneath to actually apply it — so the row of group buttons
-              // sitting directly above the donor table looked like a filter
-              // and did nothing, which is exactly how it was read.
+              // Tapping a group filters the list below straight away, so the
+              // row of group buttons above the table works as a filter.
               if (onFilterDonors) onFilterDonors(next, next ? canReceiveFrom(next) : []);
             }}
           >

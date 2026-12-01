@@ -26,6 +26,8 @@ connectDB().then(async () => {
 });
 
 const app = express();
+app.disable('x-powered-by');
+app.use(require('./middleware/securityHeaders'));
 
 // Middleware
 // Allow one or more front-end origins (comma separated in CLIENT_URL),

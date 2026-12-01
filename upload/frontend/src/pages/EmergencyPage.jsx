@@ -7,8 +7,10 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import BloodGroup from '../components/BloodGroup';
+import usePageMeta from '../lib/usePageMeta';
 
 export default function EmergencyPage() {
+  usePageMeta('Emergency medical information', '', { noindex: true });
   const { userId } = useParams();
   const [info, setInfo] = useState(null);
   const [error, setError] = useState('');
@@ -30,16 +32,16 @@ export default function EmergencyPage() {
       </div>
     );
   }
-  if (!info) return <p>Loading...</p>;
+  if (!info) return <p>Loading…</p>;
 
   return (
     <div className="emergency-card">
-      <h1 className="page-h1">Emergency Medical Information</h1>
-      <p className="emergency-sub">Scanned from QR code - no login required</p>
+      <h1 className="page-h1">Emergency medical information</h1>
+      <p className="emergency-sub">Scanned from a QR code — no sign-in needed</p>
       <div className="emergency-row"><span>Name</span><strong>{info.name}</strong></div>
-      <div className="emergency-row"><span>Blood Group</span><BloodGroup group={info.bloodGroup} /></div>
+      <div className="emergency-row"><span>Blood group</span><BloodGroup group={info.bloodGroup} /></div>
       <div className="emergency-row"><span>Allergies</span><strong>{info.allergies}</strong></div>
-      <div className="emergency-row"><span>Emergency Contact</span><strong>{info.emergencyContact.name} - {info.emergencyContact.number}</strong></div>
+      <div className="emergency-row"><span>Emergency contact</span><strong>{info.emergencyContact.name} — {info.emergencyContact.number}</strong></div>
     </div>
   );
 }

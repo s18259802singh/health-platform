@@ -1,13 +1,9 @@
 // BLOOD COMPONENTS — the browser's copy.
 //
 // Keys, order and labels must match backend/utils/components.js. That file
-// carries the long explanation of why components exist at all; this one is
-// the same list plus the few helpers the pages need.
-//
-// Before this existed, the Availability page had a "Whole Blood / Packed Red
-// Cells / Plasma / Platelets" dropdown that was thrown away before the
-// request was sent — it looked like a filter and did nothing. The dropdown is
-// the same; it now means something.
+// explains why stock is held per component; this one is the same list plus
+// the helpers the pages need (for example the Availability page's
+// "Whole blood / Packed red cells / Plasma / Platelets" filter).
 
 export const COMPONENTS = [
   {

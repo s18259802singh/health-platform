@@ -5,6 +5,7 @@ import SearchSelect from '../components/SearchSelect';
 import Field from '../components/Field';
 import useForm from '../lib/useForm';
 import { rules, BLOOD_GROUPS } from '../lib/validate';
+import usePageMeta from '../lib/usePageMeta';
 
 // Every rule here has a twin in the register controller. The form catches a
 // mistake while somebody is still looking at the field; the server catches it
@@ -26,6 +27,7 @@ const schema = {
 };
 
 export default function Register() {
+  usePageMeta('Create your account', 'Join LifeLink to get an emergency QR profile, join the donor register and book doctor appointments.');
   const location = useLocation();
   const from = location.state?.from;
   const { user, register } = useAuth();

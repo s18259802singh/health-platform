@@ -1,18 +1,12 @@
 // ONE FULL ARTICLE — public.
 //
-// POINT 11. What this page used to be: the cover image, the title, a byline,
-// and then every paragraph of the stored text as an identical <p> at the full
-// width of the page. Correct, and completely flat — nothing to scan, nothing
-// to look at, and a 90-character line length that nobody reads comfortably.
-//
-// What it is now:
-//   - a proper masthead, with reading time and a contents strip for the
-//     article's own sections
-//   - the body set at a readable measure, with headings, lists, pull quotes
+//   - a masthead, with reading time and a contents strip for the article's
+//     own sections
+//   - the body set at a readable width, with headings, lists, pull quotes
 //     and photographs rendered from the article's own markup
-//     (see lib/richtext.js for the five characters' worth of markup)
-//   - a standing column beside it on wide screens, and the next articles
-//     underneath, so finishing one is not a dead end.
+//     (see lib/richtext.js)
+//   - a side column on wide screens, and the next articles underneath, so
+//     finishing one is not a dead end.
 
 import { useEffect, useMemo, useState } from 'react';
 import { authorName } from '../lib/people';
@@ -22,6 +16,7 @@ import PageLoader from '../components/PageLoader';
 import PieceRow from '../components/PieceRow';
 import { ArticleBody, ArticleIndex } from '../components/ArticleBody';
 import { parseArticle, outlineOf, readingTime } from '../lib/richtext';
+import usePageMeta from '../lib/usePageMeta';
 
 const dateLong = (d) =>
   new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -34,6 +29,7 @@ export default function BlogPost() {
   const [blog, setBlog] = useState(null);
   const [others, setOthers] = useState([]);
   const [error, setError] = useState('');
+  usePageMeta(blog?.title || 'Health blog', blog?.excerpt || '');
 
   useEffect(() => {
     setBlog(null);

@@ -1,12 +1,8 @@
 // Small helpers for showing a person without a photograph.
 //
-// WHY: donor stories carry no portrait (imageUrl is empty on every record, and
-// a demo should not depend on external image hosts that can 404 or slow the
-// page down). So every byline rendered the same single-letter red circle,
-// which made the story wall read as a list rather than as people.
-//
-// These give each person two initials and a stable colour derived from their
-// name, so the same person always looks the same across the site.
+// Donor stories carry no portrait, so each person gets two initials and a
+// stable colour derived from their name - the same person always looks the
+// same across the site.
 
 // Stable 32-bit hash - same input, same colour, every render and every reload.
 const hash = (str) => {
@@ -38,8 +34,8 @@ export const excerpt = (text, max = 128) => {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:]$/, '')}…`;
 };
 
-// Articles written from the admin account used to show "Admin" as the byline.
-// Visitors should see the site's team name instead.
+// The name shown as an article's author. Articles published from the admin
+// account show the site's team name rather than "Admin".
 export const authorName = (author) => {
   const name = String(author || '').trim();
   return !name || /^admin$/i.test(name) ? 'LifeLink Team' : name;

@@ -25,6 +25,10 @@ export default function SiteLayout() {
       {/* First thing a keyboard or screen-reader user reaches, so they can
           skip the navigation instead of tabbing through it on every page. */}
       <a className="skip-link" href="#main">Skip to main content</a>
+      <p className="demo-notice" role="note">
+        Demo project: donors, blood stock, stories and the leaderboard use sample data.
+        In an emergency, call 112 or contact a blood bank directly.
+      </p>
       <Navbar />
       <ServerWaking />
       <main id="main" className={wide ? 'container wide' : 'container'}>

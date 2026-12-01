@@ -1,13 +1,23 @@
 {
-  "name": "LifeLink - Health Emergency & Blood Donor Platform",
+  "name": "LifeLink — Health Emergency & Blood Donor Platform",
   "short_name": "LifeLink",
-  "description": "Find blood donors, book doctors, and carry your emergency medical QR.",
+  "description": "Search blood stock, find blood donors, post blood requests and carry your emergency medical QR.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#150a0d",
-  "theme_color": "#150a0d",
+  "theme_color": "#8a539a",
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

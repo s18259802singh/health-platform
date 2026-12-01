@@ -1,28 +1,23 @@
 // THE BLOG INDEX.
 //
-// It used to be a grid of picture cards: a cover image, a byline, the title,
-// an excerpt and a "Read article" link on each one, three across. Sixteen of
-// those is a wall — the pictures are all the same kind of stock scene, so
-// they carry no information, and the titles end up as the smallest thing on
-// a card that is mostly image.
+// An index of articles reads like an index: the title, and one line saying
+// what it covers. The photographs live inside the articles, where they
+// illustrate something.
 //
-// An index of articles should read like an index: the title, and one line
-// saying what it covers. That is what somebody scanning for the piece they
-// want actually uses. The pictures are still there inside the articles,
-// where they illustrate something.
-//
-// Writing and editing articles is an administrator task, in the console.
+// Writing and editing articles is done by administrators, in the console.
 
 import { useEffect, useMemo, useState } from 'react';
 import { authorName } from '../lib/people';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import PieceRow from '../components/PieceRow';
+import usePageMeta from '../lib/usePageMeta';
 
 const dateShort = (d) =>
   new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function Blogs() {
+  usePageMeta('Health blog', 'Articles on blood donation, first aid and staying well.');
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);

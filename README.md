@@ -6,6 +6,9 @@ donation camps and doctor appointments.
 
 **Live site:** https://health-platform-iota-six.vercel.app
 
+> **Demo project:** the donors, blood stock figures, camps, stories and leaderboard
+> on the live site are sample data created to show how the platform works.
+
 ## Features
 
 **For everyone (no account needed)**
@@ -113,5 +116,9 @@ Then sign in at `/admin/login`.
 
 - **Frontend:** Vercel, root directory `upload/frontend`. Updates automatically when `main` changes.
 - **Backend:** Render, root directory `upload/backend`.
+- **SEO:** each page sets its own title, description and canonical link
+  (`src/lib/usePageMeta.js`); `public/robots.txt` and `public/sitemap.xml` are
+  served from the site root. After publishing or deleting articles, guides or
+  stories, run `npm run sitemap` in `upload/frontend` and commit the new sitemap.
 - The backend is on Render's free plan, so it sleeps when idle. The first request
   after a quiet period can take up to a minute.

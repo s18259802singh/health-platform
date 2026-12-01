@@ -122,10 +122,9 @@ h1 { font-size: clamp(32px, 5vw, 50px); }
 h2 { font-size: clamp(23px, 3vw, 30px); }
 h3 { font-size: 19px; }
 
-/* Every page now carries exactly one <h1> - previously only the landing page
-   did, so search engines and screen readers saw no title on the inner pages.
-   The hero keeps the display size; a page heading stays at the heading-2
-   scale it was already drawn at, so nothing moves visually. */
+/* Every page carries exactly one <h1>, so search engines and screen readers
+   see a title on every page. The hero keeps the display size; other page
+   headings stay at the heading-2 scale. */
 h1.page-h1 { font-size: clamp(23px, 3vw, 30px); }
 
 /* Available to assistive tech, invisible on screen. */
@@ -175,10 +174,9 @@ a:hover { text-decoration: underline; }
 .page > .bento:first-child { margin-top: 0; }
 .page-head + .bento, .page-head + .stat-strip { margin-top: 0; }
 
-/* The page fades in. It used to also slide, which left an identity
-   transform on .page - and a transform makes every `position: fixed`
-   descendant anchor to it instead of the viewport, so dialogs opened
-   relative to the page. Opacity alone has no such side effect. */
+/* The page fades in. Opacity only, no slide: a transform on .page would
+   make every `position: fixed` descendant anchor to the page instead of the
+   viewport, so dialogs would open in the wrong place. */
 .page { animation: rise .3s ease-out; }
 .page-title { margin-bottom: 4px; }
 .empty-page { text-align: center; padding: 60px 0; }
@@ -212,9 +210,8 @@ a:hover { text-decoration: underline; }
   position: sticky; top: 0; z-index: 60;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px) saturate(1.3);
-  /* A permanent hairline so the header is separated from the page even at
-     the top of the scroll - it used to be transparent until you scrolled,
-     which left the nav floating on the content. */
+  /* A permanent hairline separates the header from the page, even at the
+     top of the scroll. */
   border-bottom: 1px solid var(--line);
   transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
@@ -610,6 +607,12 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
   background: var(--warn-soft); color: var(--warn);
   font-size: 13px; font-weight: 550; text-align: center;
   border-bottom: 1px solid rgba(154, 91, 6, .18);
+}
+.demo-notice {
+  margin: 0; padding: 7px var(--gutter);
+  background: var(--brand-soft); color: var(--brand-ink);
+  border-bottom: 1px solid var(--brand-line);
+  font-size: 12.5px; font-weight: 550; text-align: center; line-height: 1.45;
 }
 .waking-spin {
   flex: none; width: 13px; height: 13px; border-radius: 50%;
@@ -1038,10 +1041,8 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
   font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
 }
 .bg-chip em { font-style: normal; }
-/* The + or - is half the answer, so it is NOT decoration: at opacity .62 the
-   minus read as a stray dash on a screenshot, and in a boxed chip it was the
-   first thing to disappear. It now sits a touch below the letters' weight and
-   nothing more. */
+/* The + or - is half the answer, so it is not decoration: it stays clearly
+   visible, just a touch below the letters' weight. */
 .bg-chip i { font-style: normal; font-size: .9em; font-weight: 750; opacity: .85; }
 
 /* The drop. Sized from the text so it scales with whatever it sits in, and
@@ -1097,9 +1098,8 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 .req-mini-group.bg-chip {
   flex: none; min-width: 52px; padding: 5px 10px; border-radius: 8px;
   background: var(--surface); border: 1px solid var(--brand-line); font-size: 13.5px;
-  /* EXPLICIT, and it matters: the rule further down used to set
-     display:inline-grid here, and a one-column grid put the drop, the letter
-     and the sign on three separate lines. */
+  /* Explicitly inline-flex: a one-column grid would put the drop, the
+     letter and the sign on three separate lines. */
   display: inline-flex; align-items: center; justify-content: center;
   gap: 1px; white-space: nowrap;
 }
@@ -1607,10 +1607,9 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 .piece-group-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 
 /* ======================================================================
-   THE ARTICLE PAGE  (point 11)
-   It was a 760px column of identical paragraphs. It is now a masthead, a
-   body with real typography, and a rail that holds the article's own
-   contents - so a long piece can be scanned as well as read.
+   THE ARTICLE PAGE
+   A masthead, a body with full typography, and a rail that holds the
+   article's own contents, so a long piece can be scanned as well as read.
    ====================================================================== */
 .blog-post { max-width: 1080px; margin: 0 auto; }
 .blog-back { display: inline-block; margin-bottom: 18px; font-size: 14px; color: var(--muted); }
@@ -1650,8 +1649,8 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
   grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
 }
 
-/* The body. 68 characters is the width prose is comfortable at; the old page
-   ran the full 760px at 17px, which is about 92. */
+/* The body. About 68 characters per line, the width prose is comfortable
+   to read at. */
 .article-body { max-width: 68ch; font-size: 17.5px; line-height: 1.75; color: var(--ink-2); }
 .article-body > p { margin: 0 0 1.25em; }
 .article-body > p:first-of-type::first-letter {
@@ -1966,7 +1965,7 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
   content: ''; position: absolute; left: 0; top: 7px;
   width: 6px; height: 6px; border-radius: 50%; background: #ea98d5;
 }
-.footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
+.footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
 .footer-links h4 {
   font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
   color: #8a7d8a; margin-bottom: 12px; font-weight: 650;
@@ -2010,6 +2009,7 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
   .compat-grid { grid-template-columns: repeat(4, 1fr); }
   .compat-result { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; gap: 26px; }
+  .footer-links { grid-template-columns: repeat(2, 1fr); }
   .field-pair { grid-template-columns: 1fr; }
   .cta-band { padding: 26px; }
 
@@ -2952,7 +2952,7 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 .per-page span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .per-page select { margin: 0; width: auto; padding: 8px 30px 8px 11px; font-size: 13.5px; border-radius: 11px; }
 
-/* story cards as tiles keep their internals but drop the old card chrome */
+/* story cards as tiles keep their internals but drop the card border and shadow */
 .tile.story-card { gap: 11px; }
 .tile.story-card h3 { margin: 0; font-size: 16px; line-height: 1.4; }
 .tile.story-card h3 a { color: var(--ink); text-decoration: none; }
@@ -3522,10 +3522,8 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 
 /* ===========================================================================
    REQUESTS BOARD (pages/DonationRequests.jsx)
-   The form used to sit in the middle of the page with the table underneath,
-   which left two wide empty columns beside it and pushed the board — the
-   thing people come for — below the fold. It is now a sidebar, and the board
-   takes the rest of the width.
+   The form sits in a sidebar and the board takes the rest of the width, so
+   the board — the thing people come for — stays above the fold.
    =========================================================================== */
 
 .req-layout {
@@ -3571,12 +3569,10 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 .dt-table td[data-label="Where"] { min-width: 150px; }
 .dt-table td[data-label="Raised by"] { min-width: 130px; }
 
-/* POINT 7: the Units-held cell.
-   Eight group/number pairs and a total used to share 200px, so the pairs
-   wrapped mid-chip and the total got lost among them. The total now leads at
-   full size on its own line, and the breakdown sits beneath it as a four-wide
-   grid - fixed columns, so the chips line up down the table instead of
-   reflowing differently in every row. */
+/* The Units-held cell.
+   The total leads at full size on its own line, and the per-group breakdown
+   sits beneath it as a four-wide grid - fixed columns, so the chips line up
+   down the table instead of reflowing differently in every row. */
 .place-units.compact {
   display: grid; justify-items: end; gap: 6px; justify-content: end;
 }
@@ -3616,10 +3612,8 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 .row-title:hover { color: var(--brand); border-bottom-color: var(--brand-line); }
 
 /* ------------------------------------------- a figure that is still coming
-   POINT 6. See components/Figure.jsx: a counter that renders "0" while its
-   API call is in flight tells the reader the register is empty. This is the
-   placeholder it renders instead - the tile keeps its shape, and the bar
-   plainly is not a number. */
+   See components/Figure.jsx: the placeholder shown while a count loads, so
+   the tile keeps its shape and the bar plainly is not a number. */
 .fig-wait {
   display: inline-block; height: .72em; min-width: 1.6ch;
   vertical-align: -.02em; border-radius: 4px;
@@ -3633,8 +3627,7 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
   to   { background-position: -50% 0; }
 }
 
-/* Skeletons, for the pages that used to show a line of text where their
-   content was about to be (POINT 5). */
+/* Skeletons: placeholder cards shown while a page's content loads. */
 .sk {
   display: block; border-radius: 6px;
   background: linear-gradient(90deg,
@@ -3788,10 +3781,9 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 .shelf-table-foot td { background: var(--line-soft); }
 
 /* ------------------------------------------------- booking, two columns
-   POINT 8. The form was centred in a single column with a third of the
-   screen empty on either side. The column beside it is not filler: it is
-   what the form cannot tell you - when your next appointment is, what
-   happens after you submit, and where you are actually going. */
+   The form on the left; beside it, what the form cannot tell you - when your
+   next appointment is, what happens after you submit, and where you are
+   going. */
 .book-layout {
   /* stretch, not start: the two columns end level, the way the profile
      page does. Anything else leaves one side hanging below the other. */
@@ -3943,9 +3935,8 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 
 /* Profile: the form and the QR side by side, rather than the QR stranded
    below a long form on a wide screen. */
-/* POINT 12: both columns the same height. `align-items: start` let the
-   short one stop halfway down the tall one, which is what made the page
-   look unfinished. */
+/* Both columns the same height, so the shorter one does not stop halfway
+   down the taller one. */
 .profile-layout {
   display: grid; gap: 20px; align-items: stretch;
   grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
@@ -4062,3 +4053,11 @@ input[type="file"] { padding: 9px; font-size: 13.5px; background: var(--line-sof
 @media (prefers-reduced-motion: reduce) {
   .modal-backdrop, .modal { animation: none; }
 }
+
+/* About and Privacy pages: plain reading text, no decorative drop cap. */
+.legal-body > p:first-of-type::first-letter {
+  float: none; font-size: inherit; line-height: inherit; font-weight: inherit;
+  color: inherit; padding: 0;
+}
+.legal-body ul { margin: 0 0 1.25em; padding-left: 1.3em; }
+.legal-body li { margin-bottom: .45em; }

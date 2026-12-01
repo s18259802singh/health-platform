@@ -11,10 +11,12 @@ import BloodGroup from '../components/BloodGroup';
 import DataTable from '../components/DataTable';
 import Figure from '../components/Figure';
 import SearchSelect from '../components/SearchSelect';
+import usePageMeta from '../lib/usePageMeta';
 
 const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 export default function Leaderboard() {
+  usePageMeta('Donor leaderboard', 'The donor leaderboard: recorded blood donations, donor tiers and the people helped.');
   const [data, setData] = useState(null);
   const [filters, setFilters] = useState({ city: '', bloodGroup: '' });
   const [loading, setLoading] = useState(true);
@@ -43,7 +45,7 @@ export default function Leaderboard() {
           <p className="app-eyebrow">Recognition</p>
           <h1 className="page-h1">Donor leaderboard</h1>
           <p>
-            Every donation here is a verified record confirmed by a blood centre.
+            Every donation here is a recorded donation on a member's account.
             Names are shortened — donors are recognised, never exposed.
           </p>
         </div>
@@ -75,10 +77,8 @@ export default function Leaderboard() {
           {[podium[1], podium[0], podium[2]].map((e, i) => {
             const place = [2, 1, 3][i];
             return (
-              // POINT 9: the icon comes first, then the name, and the rank
-              // number sits at the foot of the card as a band. It used to be
-              // a small circle floating above the avatar, where it read as
-              // part of the picture rather than as the position.
+              // The icon comes first, then the name, and the rank number
+              // sits at the foot of the card as a band.
               <div className={`podium-slot place-${place}`} key={e.rank}>
                 <span className={`podium-avatar ${avatarTint(e.name)}`} aria-hidden="true">{initials(e.name)}</span>
                 <strong className="podium-name">{e.name}</strong>

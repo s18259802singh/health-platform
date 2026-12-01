@@ -41,11 +41,8 @@ export function Reveal({ children, delay = 0, className = '', as: Tag = 'div', .
 }
 
 // Counts a figure up once it is on screen. Eases out, so it settles rather
-// than stopping dead, and lands exactly on the real value.
-// POINT 6: it used to start the count at a literal 0, so every figure on the
-// home page said "no donors, no donations, no units" for the first beat. It
-// now starts a third of the way up - still visibly counting, never claiming
-// the register is empty - and settles faster.
+// than stopping dead, and lands exactly on the real value. The count starts a
+// third of the way up, so it never briefly claims the register is empty.
 const START_AT = 0.34;
 
 export function Counter({ value = 0, duration = 850, className = '' }) {

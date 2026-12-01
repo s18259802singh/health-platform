@@ -9,10 +9,12 @@ import { initials, avatarTint, excerpt } from '../lib/people';
 import SearchSelect from '../components/SearchSelect';
 import Photo from '../components/Photo';
 import { photoFor } from '../lib/photos';
+import usePageMeta from '../lib/usePageMeta';
 
 const ROLE = { donor: 'Donor', recipient: 'Recipient', organiser: 'Organiser' };
 
 export default function Stories() {
+  usePageMeta('Donor stories', 'Stories from blood donors and recipients about what one donation can do.');
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [role, setRole] = useState('');
@@ -36,8 +38,8 @@ export default function Stories() {
           <p className="app-eyebrow">Stories</p>
           <h1>The reason any of this matters</h1>
           <p>
-            Donors and recipients in their own words. Every one of these started
-            with somebody deciding to spend fifteen minutes.
+            Stories from donors and recipients. The stories shown here are sample
+            stories for this demo, written to show what fifteen minutes can do.
           </p>
         </div>
       </div>
@@ -56,7 +58,7 @@ export default function Stories() {
         />
       </div>
 
-      {/* POINT 5: cards of the right shape rather than a line of text. */}
+      {/* While loading: placeholder cards of the right shape. */}
       {loading && (
         <div className="bento" aria-hidden="true">
           {[0, 1, 2].map((i) => (
@@ -98,10 +100,8 @@ export default function Stories() {
         <div className="bento">
           {rest.map((s, i) => (
             <article className="tile lift t-4 story-card" key={s._id}>
-              {/* POINT 10: these cards had no image, so the wall was three
-                  illustrated stories followed by five blocks of grey text.
-                  Scene photography only - never a face against an invented
-                  testimonial; see lib/photos.js for why. */}
+              {/* Scene photography only - never a face beside a sample
+                  story; see lib/photos.js. */}
               <Photo photo={photoFor(s._id)} className="card-photo" ratio="16 / 9"
                      sizes="(max-width: 760px) 100vw, 380px" />
               <div className="story-card-head">
@@ -119,9 +119,8 @@ export default function Stories() {
         </div>
       )}
 
-      {/* POINT 10: the count used to describe only the lower grid, so a page
-          holding 8 stories said "Showing 5 of 5". The featured ones at the
-          top are stories too, and they are already on screen. */}
+      {/* The count includes the featured stories at the top, which are
+          already on screen. */}
       <LoadMore
         shown={featured.length + batch.shown}
         total={featured.length + batch.total}

@@ -1,13 +1,11 @@
-// Live donor search - this is the "AJAX" module from the roadmap, done in React.
-// Every time the blood group or location changes, we call the API again and
-// React re-renders the list automatically. No manual DOM updates, no page reload.
+// Live donor search. Every time the blood group or location changes, the API
+// is called again and the list re-renders - no page reload.
 //
-// NEW: a Compatibility Checker sits above the search. Picking a blood group
-// there switches the list into "compatible mode" - instead of one exact
-// match, it shows every donor group medically able to give to that group.
-// The backend search endpoint only supports one exact bloodGroup at a time,
-// so compatible mode fetches the unfiltered (location-only) list and applies
-// the multi-group match on the client - no API changes needed.
+// A compatibility checker sits above the search. Picking a blood group there
+// switches the list into "compatible mode": instead of one exact match, it
+// shows every donor group medically able to give to that group. The search
+// endpoint filters on one exact blood group at a time, so compatible mode
+// fetches the location-only list and applies the multi-group match here.
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -18,10 +16,12 @@ import SearchSelect from '../components/SearchSelect';
 import DataTable from '../components/DataTable';
 import ContactActions from '../components/ContactActions';
 import { useAuth } from '../context/AuthContext';
+import usePageMeta from '../lib/usePageMeta';
 
 const BLOOD_GROUPS = ['', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 export default function DonorSearch() {
+  usePageMeta('Find blood donors', '', { noindex: true });
   const { user } = useAuth();
   // The dashboard map links straight here with ?location=<city>, so the
   // search opens already filtered instead of making the member retype the
@@ -67,7 +67,7 @@ export default function DonorSearch() {
 
   return (
     <div className="page">
-      <h1 className="page-h1">Find Blood Donors</h1>
+      <h1 className="page-h1">Find blood donors</h1>
 
       <CompatibilityChecker onFilterDonors={handleCompatibleFilter} />
 
@@ -78,15 +78,14 @@ export default function DonorSearch() {
           onChange={(e) => {
             // Picking an exact group is a different question from "who can
             // give to me", so it replaces compatible mode rather than being
-            // ignored by it. The dropdown used to be disabled while compatible
-            // mode was on, which read as a broken filter.
+            // ignored by it.
             if (e.target.value) clearCompatFilter();
             setBloodGroup(e.target.value);
           }}
           options={BLOOD_GROUPS.map((bg) => ({ value: bg, label: bg || 'Any blood group' }))}
         />
         <input
-          placeholder="Search by city / location..."
+          placeholder="Search by city or area…"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
         />

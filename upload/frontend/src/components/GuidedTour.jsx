@@ -1,15 +1,8 @@
 // GUIDED TOUR
 //
-// WHAT CHANGED AND WHY
-// The tour used to be a full-screen dialog that NAVIGATED to a different
-// page on every step. So "take the tour" meant losing whatever you were
-// doing, and each Next threw you somewhere else — it read as being dragged
-// around the site rather than being shown it.
-//
-// It is now a floating panel in the corner, the same size and position as
-// the Help chat, opened from its own floating button. It never navigates on
-// its own: each step offers a link you can take if you want, and taking one
-// is a decision rather than something that happens to you.
+// A floating panel in the corner, the same size and position as the Help
+// chat, opened from its own floating button. It never navigates on its own:
+// each step offers a link the visitor can choose to follow.
 
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';

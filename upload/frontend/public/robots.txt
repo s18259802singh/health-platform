@@ -1,0 +1,17 @@
+# LifeLink — rules for search engine crawlers
+
+User-agent: *
+Allow: /
+
+# Admin console and private member pages
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /my-donations
+Disallow: /donors
+Disallow: /requests
+Disallow: /appointments
+Disallow: /hospitals$
+Disallow: /emergency/
+
+Sitemap: https://health-platform-iota-six.vercel.app/sitemap.xml

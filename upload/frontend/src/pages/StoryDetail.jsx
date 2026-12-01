@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import { initials, avatarTint } from '../lib/people';
+import usePageMeta from '../lib/usePageMeta';
 
 const ROLE = { donor: 'Donor', recipient: 'Recipient', organiser: 'Organiser' };
 
@@ -9,6 +10,7 @@ export default function StoryDetail() {
   const { id } = useParams();
   const [story, setStory] = useState(null);
   const [error, setError] = useState('');
+  usePageMeta(story?.headline || 'Donor stories', story ? `${story.name}, ${story.city}: a LifeLink donor story.` : '');
 
   useEffect(() => {
     api.get(`/stories/${id}`)
