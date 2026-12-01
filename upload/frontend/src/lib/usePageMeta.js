@@ -7,9 +7,8 @@
 
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { SITE_NAME, SITE_URL } from './siteConfig';
 
-export const SITE_NAME = 'LifeLink';
-export const SITE_URL = 'https://health-platform-iota-six.vercel.app';
 const DEFAULT_TITLE = 'LifeLink — Health Emergency & Blood Donor Platform';
 const DEFAULT_DESCRIPTION =
   'LifeLink connects blood donors, patients, hospitals and blood banks — blood stock search, donor search, emergency QR profiles, blood requests and doctor appointments.';

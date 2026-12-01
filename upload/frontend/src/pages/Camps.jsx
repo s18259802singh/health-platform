@@ -10,6 +10,7 @@ import Figure from '../components/Figure';
 import CampApplication from '../components/CampApplication';
 import { photoFor } from '../lib/photos';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 const dayLabel = (iso) => {
   const d = new Date(`${iso}T00:00:00`);
@@ -22,7 +23,7 @@ const dayLabel = (iso) => {
 };
 
 export default function Camps() {
-  usePageMeta('Blood donation camps', 'Find blood donation camps near you and register for a slot, or apply to run a camp at your workplace or college.');
+  usePageMeta(PAGE_META['/camps'].title, PAGE_META['/camps'].description);
   const [camps, setCamps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [city, setCity] = useState('');

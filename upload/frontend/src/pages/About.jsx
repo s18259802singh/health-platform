@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 export default function About() {
-  usePageMeta(
-    'About LifeLink',
-    'LifeLink is a health emergency and blood donor platform that connects donors, patients, hospitals and blood banks.',
-  );
+  usePageMeta(PAGE_META['/about'].title, PAGE_META['/about'].description);
 
   return (
     <div className="page">

@@ -16,6 +16,7 @@ import BloodGroup from '../components/BloodGroup';
 import { COMPONENTS, componentOptions, componentOf, unitsOf as unitsIn } from '../lib/components';
 import SearchSelect from '../components/SearchSelect';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
@@ -27,7 +28,7 @@ const LABEL = {
 };
 
 export default function Availability() {
-  usePageMeta('Blood availability', 'Search blood banks and hospitals by state, district, blood group and component to see available blood stock. No account needed.');
+  usePageMeta(PAGE_META['/availability'].title, PAGE_META['/availability'].description);
   // The landing page's quick search hands off here via ?group= and ?q=
   const [params] = useSearchParams();
   const [regions, setRegions] = useState({ states: [], components: [] });

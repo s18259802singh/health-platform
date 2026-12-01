@@ -16,6 +16,7 @@ import api from '../api/axios';
 import PieceRow from '../components/PieceRow';
 import { guideArt } from '../lib/guideArt';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 const META = {
   education: { title: 'Donor education', blurb: 'How blood donation works, and why it has to be continuous.' },
@@ -26,7 +27,7 @@ const META = {
 };
 
 export default function Guides() {
-  usePageMeta('Blood donation guides', 'Short guides on blood donation: who can donate, how to prepare, what happens on the day and how to recover.');
+  usePageMeta(PAGE_META['/guides'].title, PAGE_META['/guides'].description);
   const [data, setData] = useState(null);
   const [query, setQuery] = useState('');
 

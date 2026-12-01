@@ -12,12 +12,13 @@ import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import PieceRow from '../components/PieceRow';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 const dateShort = (d) =>
   new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function Blogs() {
-  usePageMeta('Health blog', 'Articles on blood donation, first aid and staying well.');
+  usePageMeta(PAGE_META['/blogs'].title, PAGE_META['/blogs'].description);
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);

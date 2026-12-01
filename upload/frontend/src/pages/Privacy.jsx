@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 export default function Privacy() {
-  usePageMeta(
-    'Privacy policy',
-    'What information LifeLink collects, who can see it, and how it is protected.',
-  );
+  usePageMeta(PAGE_META['/privacy'].title, PAGE_META['/privacy'].description);
 
   return (
     <div className="page">

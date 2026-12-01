@@ -12,11 +12,12 @@ import DataTable from '../components/DataTable';
 import Figure from '../components/Figure';
 import SearchSelect from '../components/SearchSelect';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 const GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 export default function Leaderboard() {
-  usePageMeta('Donor leaderboard', 'The donor leaderboard: recorded blood donations, donor tiers and the people helped.');
+  usePageMeta(PAGE_META['/leaderboard'].title, PAGE_META['/leaderboard'].description);
   const [data, setData] = useState(null);
   const [filters, setFilters] = useState({ city: '', bloodGroup: '' });
   const [loading, setLoading] = useState(true);

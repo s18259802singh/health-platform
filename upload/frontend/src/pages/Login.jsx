@@ -4,9 +4,10 @@ import { useAuth } from '../context/AuthContext';
 import Field from '../components/Field';
 import { rules } from '../lib/validate';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 export default function Login() {
-  usePageMeta('Sign in', 'Sign in to LifeLink to search donors, answer blood requests and manage your emergency QR profile.');
+  usePageMeta(PAGE_META['/login'].title, PAGE_META['/login'].description);
   const location = useLocation();
   const from = location.state?.from;
   const { user, login } = useAuth();

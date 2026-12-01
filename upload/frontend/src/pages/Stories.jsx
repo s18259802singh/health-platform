@@ -10,11 +10,12 @@ import SearchSelect from '../components/SearchSelect';
 import Photo from '../components/Photo';
 import { photoFor } from '../lib/photos';
 import usePageMeta from '../lib/usePageMeta';
+import { PAGE_META } from '../lib/pageMeta';
 
 const ROLE = { donor: 'Donor', recipient: 'Recipient', organiser: 'Organiser' };
 
 export default function Stories() {
-  usePageMeta('Donor stories', 'Stories from blood donors and recipients about what one donation can do.');
+  usePageMeta(PAGE_META['/stories'].title, PAGE_META['/stories'].description);
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [role, setRole] = useState('');
