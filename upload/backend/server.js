@@ -44,6 +44,9 @@ app.use(cors({
 // limit raised to 5mb because blog cover images are sent as base64 data URLs
 app.use(express.json({ limit: '5mb' }));
 
+// Turns wrong-ID errors into 404s and hides technical error text from visitors
+app.use(require('./middleware/safeErrors'));
+
 // Serve generated QR code images as static files (e.g. /qrcodes/<userId>.png)
 app.use('/qrcodes', express.static(path.join(__dirname, 'public', 'qrcodes')));
 

@@ -4,6 +4,7 @@
 // without a page reload.
 
 const User = require('../models/User');
+const escapeRegex = require('../utils/escapeRegex');
 
 // GET /api/donors?bloodGroup=B+&location=Surat
 const searchDonors = async (req, res) => {
@@ -12,7 +13,7 @@ const searchDonors = async (req, res) => {
 
     const filter = { isDonor: true };
     if (bloodGroup) filter.bloodGroup = bloodGroup;
-    if (location) filter.location = { $regex: location, $options: 'i' }; // case-insensitive partial match
+    if (location) filter.location = { $regex: escapeRegex(location), $options: 'i' }; // case-insensitive partial match
 
     const donors = await User.find(filter).select('name bloodGroup phone location');
     res.json(donors);

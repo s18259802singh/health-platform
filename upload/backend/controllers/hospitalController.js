@@ -3,6 +3,7 @@
 // Read (list + search) is open to any logged-in user.
 
 const Hospital = require('../models/Hospital');
+const escapeRegex = require('../utils/escapeRegex');
 const Doctor = require('../models/Doctor');
 const DonationRequest = require('../models/DonationRequest');
 const { rules, check, fail } = require('../utils/validate');
@@ -13,7 +14,7 @@ const getHospitals = async (req, res) => {
   try {
     const { search } = req.query;
     const filter = search
-      ? { $or: [{ name: { $regex: search, $options: 'i' } }, { address: { $regex: search, $options: 'i' } }] }
+      ? { $or: [{ name: { $regex: escapeRegex(search), $options: 'i' } }, { address: { $regex: escapeRegex(search), $options: 'i' } }] }
       : {};
     const hospitals = await Hospital.find(filter).sort({ name: 1 });
     res.json(hospitals);

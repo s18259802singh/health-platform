@@ -4,11 +4,16 @@
 // It only ever returns life-saving info: blood group, allergies, emergency contact.
 // It NEVER returns email, password, or anything else from the user document.
 
+const mongoose = require('mongoose');
 const User = require('../models/User');
 
 // GET /api/emergency/:userId  (PUBLIC - no auth middleware attached to this route)
 const getEmergencyInfo = async (req, res) => {
   try {
+    // A broken or mistyped QR link is simply "not found", not a server error
+    if (!mongoose.isValidObjectId(req.params.userId)) {
+      return res.status(404).json({ message: 'No emergency record found for this QR code' });
+    }
     const user = await User.findById(req.params.userId).select(
       'name bloodGroup allergies emergencyContact'
     );

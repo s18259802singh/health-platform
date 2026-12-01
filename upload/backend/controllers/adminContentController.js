@@ -5,6 +5,7 @@
 // ============================================================================
 
 const Camp = require('../models/Camp');
+const escapeRegex = require('../utils/escapeRegex');
 const Story = require('../models/Story');
 const Guide = require('../models/Guide');
 const Donation = require('../models/Donation');
@@ -35,9 +36,9 @@ const listCamps = async (req, res) => {
     if (status) filter.status = status;
     if (search) {
       filter.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { organiser: { $regex: search, $options: 'i' } },
-        { city: { $regex: search, $options: 'i' } },
+        { title: { $regex: escapeRegex(search), $options: 'i' } },
+        { organiser: { $regex: escapeRegex(search), $options: 'i' } },
+        { city: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
     res.json(await Camp.find(filter).sort({ date: -1 }));
@@ -215,7 +216,7 @@ const listStories = async (req, res) => {
   try {
     const { search = '' } = req.query;
     const filter = search
-      ? { $or: [{ name: { $regex: search, $options: 'i' } }, { headline: { $regex: search, $options: 'i' } }] }
+      ? { $or: [{ name: { $regex: escapeRegex(search), $options: 'i' } }, { headline: { $regex: escapeRegex(search), $options: 'i' } }] }
       : {};
     res.json(await Story.find(filter).sort({ featured: -1, createdAt: -1 }));
   } catch (error) {
@@ -500,9 +501,9 @@ const listSupport = async (req, res) => {
     if (status) filter.status = status;
     if (search) {
       filter.$or = [
-        { 'messages.body': { $regex: search, $options: 'i' } },
-        { name: { $regex: search, $options: 'i' } },
-        { contact: { $regex: search, $options: 'i' } },
+        { 'messages.body': { $regex: escapeRegex(search), $options: 'i' } },
+        { name: { $regex: escapeRegex(search), $options: 'i' } },
+        { contact: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
     const [rows, open] = await Promise.all([

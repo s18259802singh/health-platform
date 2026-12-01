@@ -9,6 +9,7 @@
 // ============================================================================
 
 const bcrypt = require('bcryptjs');
+const escapeRegex = require('../utils/escapeRegex');
 const jwt = require('jsonwebtoken');
 
 const User = require('../models/User');
@@ -182,10 +183,10 @@ const listUsers = async (req, res) => {
     const filter = {};
     if (search) {
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { phone: { $regex: search, $options: 'i' } },
-        { location: { $regex: search, $options: 'i' } },
+        { name: { $regex: escapeRegex(search), $options: 'i' } },
+        { email: { $regex: escapeRegex(search), $options: 'i' } },
+        { phone: { $regex: escapeRegex(search), $options: 'i' } },
+        { location: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
     if (bloodGroup) filter.bloodGroup = bloodGroup;
@@ -367,7 +368,7 @@ const listRequests = async (req, res) => {
     const filter = {};
     if (status) filter.status = status;
     if (bloodGroup) filter.bloodGroupNeeded = bloodGroup;
-    if (search) filter.location = { $regex: search, $options: 'i' };
+    if (search) filter.location = { $regex: escapeRegex(search), $options: 'i' };
 
     const items = await DonationRequest.find(filter)
       .populate('requesterId', 'name phone email location')
@@ -476,8 +477,8 @@ const listDoctors = async (req, res) => {
     if (hospitalId) filter.hospitalId = hospitalId;
     if (search) {
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { specialization: { $regex: search, $options: 'i' } },
+        { name: { $regex: escapeRegex(search), $options: 'i' } },
+        { specialization: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
     const items = await Doctor.find(filter).populate('hospitalId', 'name address').sort({ name: 1 });

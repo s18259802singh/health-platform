@@ -1,6 +1,7 @@
 // PUBLIC + MEMBER camp endpoints. Administrators manage camps from the console.
 
 const Camp = require('../models/Camp');
+const escapeRegex = require('../utils/escapeRegex');
 const User = require('../models/User');
 const { rules, check, fail } = require('../utils/validate');
 
@@ -9,8 +10,8 @@ const getCamps = async (req, res) => {
   try {
     const { city = '', state = '', status = '', upcoming = '' } = req.query;
     const filter = {};
-    if (city) filter.city = { $regex: city, $options: 'i' };
-    if (state) filter.state = { $regex: state, $options: 'i' };
+    if (city) filter.city = { $regex: escapeRegex(city), $options: 'i' };
+    if (state) filter.state = { $regex: escapeRegex(state), $options: 'i' };
     if (upcoming === 'true') {
       filter.date = { $gte: new Date().toISOString().slice(0, 10) };
       filter.status = 'upcoming';

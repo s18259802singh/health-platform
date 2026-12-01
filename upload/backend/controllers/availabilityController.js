@@ -4,6 +4,7 @@
 // numbers only - never any member's personal data.
 
 const Hospital = require('../models/Hospital');
+const escapeRegex = require('../utils/escapeRegex');
 const {
   COMPONENTS, normaliseComponent, unitsOf, byComponent,
 } = require('../utils/components');
@@ -62,9 +63,9 @@ const searchAvailability = async (req, res) => {
     if (type) filter.type = type;
     if (search) {
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { address: { $regex: search, $options: 'i' } },
-        { city: { $regex: search, $options: 'i' } },
+        { name: { $regex: escapeRegex(search), $options: 'i' } },
+        { address: { $regex: escapeRegex(search), $options: 'i' } },
+        { city: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
 
