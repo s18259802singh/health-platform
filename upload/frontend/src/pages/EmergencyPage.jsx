@@ -4,7 +4,7 @@
 // purpose - a stranger scanning the QR has no account.
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import api from '../api/axios';
 import BloodGroup from '../components/BloodGroup';
 
@@ -17,10 +17,19 @@ export default function EmergencyPage() {
     api
       .get(`/emergency/${userId}`)
       .then((res) => setInfo(res.data))
-      .catch(() => setError('No emergency record found for this QR code.'));
+      .catch((err) => setError(err.response?.status === 404
+        ? 'No emergency record found for this QR code.'
+        : 'We couldn\'t load this emergency record just now. Please try again in a moment.'));
   }, [userId]);
 
-  if (error) return <div className="emergency-card"><p className="error-text">{error}</p></div>;
+  if (error) {
+    return (
+      <div className="emergency-card">
+        <p className="error-text">{error}</p>
+        <Link to="/" className="banner-button">Back to home</Link>
+      </div>
+    );
+  }
   if (!info) return <p>Loading...</p>;
 
   return (

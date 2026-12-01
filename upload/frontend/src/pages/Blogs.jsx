@@ -25,11 +25,13 @@ const dateShort = (d) =>
 export default function Blogs() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     api.get('/blogs')
       .then((res) => setBlogs(res.data))
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -99,9 +101,11 @@ export default function Blogs() {
 
       {!loading && shown.length === 0 && (
         <p className="hint">
-          {query
-            ? 'Nothing matches that. Try a shorter search.'
-            : 'No articles published yet.'}
+          {failed
+            ? 'We couldn\'t load the articles just now. Please try again in a moment.'
+            : query
+              ? 'Nothing matches that. Try a shorter search.'
+              : 'No articles published yet.'}
         </p>
       )}
     </div>

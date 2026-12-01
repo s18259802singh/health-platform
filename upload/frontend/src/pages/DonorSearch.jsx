@@ -143,7 +143,8 @@ export default function DonorSearch() {
                 message={`Hello ${d.name}, I found you on the LifeLink donor register. Would you be able to donate ${d.bloodGroup} blood?`}
               />
             ),
-            csv: (d) => d.phone || '',
+            // Phone numbers are for one-to-one contact, so they are left out of the CSV export
+            export: false,
           },
         ]}
       />

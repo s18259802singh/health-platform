@@ -90,7 +90,8 @@ export default function DonorMap() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    api.get('/donors')
+    // summary=1: only towns come back (no names or phone numbers) - the map just counts donors per town
+    api.get('/donors', { params: { summary: 1 } })
       .then((res) => {
         const tally = {};
         res.data.forEach((d) => {

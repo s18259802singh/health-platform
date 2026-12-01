@@ -10,12 +10,13 @@ const express = require('express');
 const router = express.Router();
 
 const { protect, adminOnly } = require('../middleware/auth');
+const loginLimiter = require('../middleware/loginLimiter');
 const runSeed = require('../seed/seedRunner');
 const admin = require('../controllers/adminController');
 const content = require('../controllers/adminContentController');
 
 // --- public: admin sign-in -------------------------------------------------
-router.post('/login', admin.adminLogin);
+router.post('/login', loginLimiter, admin.adminLogin);
 
 // --- everything below requires an admin token ------------------------------
 router.use(protect, adminOnly);
